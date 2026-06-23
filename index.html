@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Valkyrie Network Yetkili Alım Formu</title>
+    <title>Valkyrie Network Yetkili Alım</title>
     <style>
         body { font-family: sans-serif; background-color: #2c2f33; color: white; padding: 20px; display: flex; justify-content: center; }
         .container { max-width: 600px; width: 100%; background: #23272a; padding: 30px; border-radius: 10px; }
@@ -12,12 +12,15 @@
         input[type="text"], input[type="number"], textarea, select { width: 100%; padding: 12px; background: #40444b; border: none; border-radius: 5px; color: white; box-sizing: border-box; }
         button { width: 100%; padding: 15px; background: #7289da; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
         button:hover { background: #5b6eae; }
+        #tesekkurMesaji { display: none; text-align: center; padding: 40px; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Valkyrie Network Yetkili Alım Formu</h2>
-        <form action="https://formspree.io/f/mojovoyb" method="POST">
+        <!-- FORM BAŞLANGICI -->
+        <form id="alimFormu" action="https://formspree.io/f/mojovoyb" method="POST">
+            <h2>Valkyrie Network Yetkili Alım Formu</h2>
+            
             <div class="group"><label>Gerçek Adınız ? *</label><input type="text" name="Gercek_Isim" required></div>
             
             <div class="group">
@@ -63,8 +66,26 @@
                 <input type="radio" name="Kimlik" value="Kabul Etmiyorum Ve Yetkili Olmayacağım"> Kabul Etmiyorum Ve Yetkili Olmayacağım
             </div>
 
-            <button type="submit">Gönder</button>
+            <button type="submit" id="submitBtn">Gönder</button>
         </form>
+        <!-- FORM BİTİŞİ -->
+
+        <!-- TEŞEKKÜR MESAJI -->
+        <div id="tesekkurMesaji">
+            <h3>Başvurunuz Başarıyla Gönderildi!</h3>
+            <p>Valkyrie Network ekibi olarak başvurunu inceleyeceğiz.</p>
+        </div>
     </div>
+
+    <script>
+        const form = document.getElementById('alimFormu');
+        const mesaj = document.getElementById('tesekkurMesaji');
+        
+        form.addEventListener('submit', function() {
+            // Butona basıldığında formu gizle ve mesajı göster
+            form.style.display = 'none';
+            mesaj.style.display = 'block';
+        });
+    </script>
 </body>
 </html>
