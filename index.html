@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <title>Valkyrie Network Yetkili Alım Formu</title>
     <style>
-        body { font-family: sans-serif; background-color: #f0f2f5; padding: 20px; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h2 { color: #333; text-align: center; }
+        body { font-family: sans-serif; background-color: #2c2f33; color: white; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 600px; width: 100%; background: #23272a; padding: 30px; border-radius: 10px; }
+        h2 { color: #7289da; text-align: center; }
         .group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"], textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; padding: 15px; background: #6200ea; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input[type="text"], input[type="number"], textarea, select { width: 100%; padding: 12px; background: #40444b; border: none; border-radius: 5px; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #7289da; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #5b6eae; }
     </style>
 </head>
 <body>
@@ -20,19 +21,19 @@
             <div class="group"><label>Gerçek Adınız ? *</label><input type="text" name="Gercek_Isim" required></div>
             
             <div class="group">
-                <label>Yaşınız (Min 14, Max 16) *</label>
-                <input type="number" name="Yas" min="14" max="16" required placeholder="14 ile 16 arasında bir sayı giriniz">
+                <label>Yaşınız (Min 16, Max 26) *</label>
+                <input type="number" name="Yas" min="16" max="26" required placeholder="16 ile 26 yaş arası giriniz">
             </div>
 
             <div class="group"><label>Discord Adınız (Örnek:do9xi) *</label><input type="text" name="Discord" required></div>
             <div class="group"><label>Oyundaki Adınız (Örnek:M0ntex) *</label><input type="text" name="Oyun_Adi" required></div>
             
             <div class="group">
-                <label>İstediğiniz Yetki *</label>
+                <label>İstediğiniz Yetki (Mevcut Yetkiler: Rehber, Aac-HileKontlorü, Moderatör) *</label>
                 <select name="Yetki" required>
                     <option value="Rehber">Rehber</option>
                     <option value="Aac-HileKontrolu">Aac-HileKontrolu</option>
-                    <option value="Moderator">Moderator</option>
+                    <option value="Moderator">Moderatör</option>
                 </select>
             </div>
 
@@ -40,25 +41,26 @@
             <div class="group"><label>Hafta sonu günlük aktiflik ortalamanız kaç saat ?</label><input type="text" name="Hafta_Sonu_Aktiflik"></div>
             
             <div class="group">
-                <label>Okul günlerinde de aktif olacak mısınız?</label>
-                <input type="radio" name="Okul_Aktiflik" value="Evet"> Evet <input type="radio" name="Okul_Aktiflik" value="Hayır"> Hayır
+                <label>Okul günlerinde de aktif olacak mısınız? (Sınav haftası zorunlu değildir)</label>
+                <input type="radio" name="Okul_Aktiflik" value="Evet"> Evet 
+                <input type="radio" name="Okul_Aktiflik" value="Hayır"> Hayır
             </div>
 
-            <div class="group"><label>Daha önce farklı sunucularda Yetkili oldunuzmu? *</label><textarea name="Onceki_Tecrube" required></textarea></div>
-            <div class="group"><label>Neden Yetkili Olmak İstiyorsunuz</label><textarea name="Neden"></textarea></div>
-            <div class="group"><label>Sunucuya Nasıl Faydanız Dokunacak</label><textarea name="Fayda"></textarea></div>
-            <div class="group"><label>Eklemek İstediğiniz Bir Şey Varmı</label><textarea name="Ekstra"></textarea></div>
+            <div class="group"><label>Daha önce farklı sunucularda Yetkili oldunuzmu? Olduysa hangi sunucularda? *</label><textarea name="Onceki_Tecrube" rows="3" required></textarea></div>
+            <div class="group"><label>Neden Yetkili Olmak İstiyorsunuz</label><textarea name="Neden" rows="3"></textarea></div>
+            <div class="group"><label>Sunucuya Nasıl Faydanız Dokunacak</label><textarea name="Fayda" rows="3"></textarea></div>
+            <div class="group"><label>Ekleme İstediğiniz Bir Şey Varmı</label><textarea name="Ekstra" rows="3"></textarea></div>
 
             <div class="group">
-                <label>Kurallar *</label>
+                <label>Sunucuya Katılan Herkes Kuralları Okumuş Ve Kabul Etmiş Sayılır. Kabul Etmeyen Sunucuyu Oynayamaz! *</label>
                 <input type="radio" name="Kurallar" value="Okudum Kabul Ediyorum" required> Okudum Kabul Ediyorum<br>
                 <input type="radio" name="Kurallar" value="Okudum Kabul Etmiyorum"> Okudum Kabul Etmiyorum
             </div>
 
             <div class="group">
-                <label>Kimlik Doğrulaması (Yaş İçin) *</label>
+                <label>Yetkili Olarak Seçilirseniz Discord Talep Açıp Kimlikteki Doğum Tarihi Açık kalan Herşey Karalı Bir Şekilde Veya E-Okul Sınıf Şube İsim gözükecek Şekilde Atmayı Kabul Ediyormusun? [Yaş Doğrulaması İçin] *</label>
                 <input type="radio" name="Kimlik" value="Kabul Ediyorum" required> Kabul Ediyorum<br>
-                <input type="radio" name="Kimlik" value="Kabul Etmiyorum"> Kabul Etmiyorum
+                <input type="radio" name="Kimlik" value="Kabul Etmiyorum Ve Yetkili Olmayacağım"> Kabul Etmiyorum Ve Yetkili Olmayacağım
             </div>
 
             <button type="submit">Gönder</button>
