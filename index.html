@@ -13,6 +13,9 @@
         button { width: 100%; padding: 15px; background: #7289da; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
         button:hover { background: #5b6eae; }
         #tesekkurMesaji { display: none; text-align: center; padding: 40px; }
+        
+        /* Yetkiye özel dinamik alanların varsayılan görünürlüğü */
+        .yetki-ozel { display: none; }
     </style>
 </head>
 <body>
@@ -32,12 +35,37 @@
             <div class="group"><label>Oyundaki Adınız (Örnek:M0ntex) *</label><input type="text" name="Oyun_Adi" required></div>
             
             <div class="group">
-                <label>İstediğiniz Yetki (Mevcut Yetkiler: Rehber, Aac-HileKontlorü, Moderatör) *</label>
-                <select name="Yetki" required>
+                <label>İstediğiniz Yetki (Mevcut Yetkiler: Rehber, Aac-HileKontrolü, Moderatör) *</label>
+                <select name="Yetki" id="yetkiSecimi" required>
+                    <option value="" disabled selected>Lütfen bir yetki seçiniz</option>
                     <option value="Rehber">Rehber</option>
                     <option value="Aac-HileKontrolu">Aac-HileKontrolu</option>
                     <option value="Moderator">Moderatör</option>
                 </select>
+            </div>
+
+            <!-- REHBER ÖZEL ALANLARI -->
+            <div id="rehberAlani" class="yetki-ozel">
+                <div class="group">
+                    <label>Rehber komutlarından hangilerini biliyorsunuz ve bu komutları hangi durumlarda kullanacaksınız? *</label>
+                    <textarea name="Rehber_Komutlari" rows="3" class="rehber-input"></textarea>
+                </div>
+            </div>
+
+            <!-- AAC-HİLEKONTROLÜ ÖZEL ALANLARI -->
+            <div id="aacAlani" class="yetki-ozel">
+                <div class="group">
+                    <label>Bildiğiniz AAC / HileKontrol komutları nelerdir? *</label>
+                    <textarea name="AAC_Komutlari" rows="3" class="aac-input"></textarea>
+                </div>
+                <div class="group">
+                    <label>Bildiğiniz kontrol dosyaları/klasörleri nelerdir? *</label>
+                    <textarea name="AAC_Kontrol_Dosyalari" rows="3" class="aac-input"></textarea>
+                </div>
+                <div class="group">
+                    <label>Wurst, Meteor gibi hileleri nasıl bulursunuz ve hangi programları/yöntemleri kullanırsınız? *</label>
+                    <textarea name="AAC_Hile_Bulma_Yontemi" rows="3" class="aac-input"></textarea>
+                </div>
             </div>
 
             <div class="group"><label>Hafta içi günlük aktiflik ortalamanız kaç saat ?</label><input type="text" name="Hafta_Ici_Aktiflik"></div>
@@ -80,11 +108,41 @@
     <script>
         const form = document.getElementById('alimFormu');
         const mesaj = document.getElementById('tesekkurMesaji');
+        const yetkiSecimi = document.getElementById('yetkiSecimi');
         
-        form.addEventListener('submit', function() {
-            // Butona basıldığında formu gizle ve mesajı göster
-            form.style.display = 'none';
-            mesaj.style.display = 'block';
+        const rehberAlani = document.getElementById('rehberAlani');
+        const aacAlani = document.getElementById('aacAlani');
+        
+        const rehberInputs = document.querySelectorAll('.rehber-input');
+        const aacInputs = document.querySelectorAll('.aac-input');
+
+        // Yetki Seçimi Değiştiğinde Çalışacak Fonksiyon
+        yetkiSecimi.addEventListener('change', function() {
+            // Önce tüm dinamik alanları gizle
+            rehberAlani.style.display = 'none';
+            aacAlani.style.display = 'none';
+            
+            // Zorunlulukları temizle
+            rehberInputs.forEach(i => i.removeAttribute('required'));
+            aacInputs.forEach(i => i.removeAttribute('required'));
+
+            // Seçilen yetkiye göre ilgili alanı aç ve alanları zorunlu kıl
+            if (this.value === 'Rehber') {
+                rehberAlani.style.display = 'block';
+                rehberInputs.forEach(i => i.setAttribute('required', 'true'));
+            } else if (this.value === 'Aac-HileKontrolu') {
+                aacAlani.style.display = 'block';
+                aacInputs.forEach(i => i.setAttribute('required', 'true'));
+            }
+        });
+
+        // Form Gönderildiğinde Formspree İşlemi ve Mesaj Gösterimi
+        form.addEventListener('submit', function(e) {
+            // Formspree yönlendirmesini bozmadan teşekkür mesajını gösterir
+            setTimeout(() => {
+                form.style.display = 'none';
+                mesaj.style.display = 'block';
+            }, 100);
         });
     </script>
 </body>
